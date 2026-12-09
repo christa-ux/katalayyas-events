@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { fullAddress, nav, site } from '../data/site'
+import { fullAddress, nav, roya, site } from '../data/site'
 import { Container } from './primitives'
 
 function Instagram() {
@@ -64,7 +64,8 @@ export function Footer() {
               </a>
             </div>
 
-            <ul className="mt-8 flex items-center gap-3" aria-label="Certifications">
+            <div className="mt-8 flex items-center gap-3">
+            <ul className="flex items-center gap-3" aria-label="Certifications">
               {site.certifications.map((cert) => (
                 <li key={cert.name}>
                   <a href={cert.href} target="_blank" rel="noopener noreferrer">
@@ -80,6 +81,17 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <Link to="/gift-baskets" aria-label={`${roya.fullName} gift baskets`}>
+              <img
+                src={roya.logo}
+                alt={roya.fullName}
+                width={228}
+                height={240}
+                loading="lazy"
+                className="size-14 object-contain"
+              />
+            </Link>
+            </div>
           </div>
 
           <nav aria-label="Footer">

@@ -7,7 +7,8 @@ import {
   Reveal,
   SectionHeading,
 } from '../components/primitives'
-import { process, site } from '../data/site'
+import { Link } from 'react-router-dom'
+import { process, roya, site } from '../data/site'
 import { CallToAction } from './Home'
 
 const values = [
@@ -62,7 +63,7 @@ export default function About() {
                   </p>
                   <p className="eyebrow mt-1.5">Founder &amp; Lead Planner</p>
                 </div>
-                <ul className="flex shrink-0 items-center gap-3" aria-label="Certifications">
+                <ul className="flex shrink-0 items-center gap-3" aria-label="Certifications and brands">
                   {site.certifications.map((cert) => {
                     const badge = (
                       <img
@@ -86,6 +87,18 @@ export default function About() {
                       </li>
                     )
                   })}
+                  <li>
+                    <Link to="/gift-baskets" aria-label={`${roya.fullName} gift baskets`}>
+                      <img
+                        src={roya.logo}
+                        alt={roya.fullName}
+                        width={228}
+                        height={240}
+                        loading="lazy"
+                        className="size-16 object-contain sm:size-20"
+                      />
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </Reveal>
