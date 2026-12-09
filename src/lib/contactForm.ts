@@ -29,6 +29,7 @@ export const contactSchema = z.object({
     'Gender Reveal',
     'Corporate Event',
     'Birthday / Anniversary',
+    'Gift basket order',
     'Workshop waitlist',
     'Other',
   ]),

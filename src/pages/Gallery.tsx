@@ -225,8 +225,8 @@ export default function Gallery() {
       </AnimatePresence>
 
       <CallToAction
-        image="/images/work/cake-bouquet.jpg"
-        alt="A white cake beside a bouquet of cream roses"
+        image="/images/work/cake-pedestal.jpg"
+        alt="A white celebration cake on a pedestal among gold candle stands"
       />
     </>
   )

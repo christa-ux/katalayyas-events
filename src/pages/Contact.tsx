@@ -18,6 +18,7 @@ const eventTypeOptions: ContactValues['eventType'][] = [
   'Gender Reveal',
   'Corporate Event',
   'Birthday / Anniversary',
+  'Gift basket order',
   'Workshop waitlist',
   'Other',
 ]

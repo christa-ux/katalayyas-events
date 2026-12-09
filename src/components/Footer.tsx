@@ -104,6 +104,7 @@ export function Footer() {
               <li>Corporate Events</li>
               <li>Floral &amp; Balloon Design</li>
               <li>Sweets &amp; Dessert Tables</li>
+              <li>ROYA Gift Baskets</li>
               <li>Workshops (coming soon)</li>
             </ul>
           </div>
