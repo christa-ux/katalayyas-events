@@ -32,6 +32,24 @@ export const site = {
     venmo: 'https://venmo.com/u/katalayyasevents',
     zellePhone: '703-338-6879',
   },
+  /** The sweets & dessert-table vendor Ola works with. */
+  sweetsVendor: {
+    name: 'SWEETS VENDOR NAME',
+    /** Optional Instagram or website link — leave empty for none. */
+    url: '',
+  },
+  certifications: [
+    {
+      name: 'Certified International Event & Wedding Professional (IEWP)',
+      image: '/images/iewp-certification.png',
+      href: 'https://www.qceventplanning.com/online-event-courses/event-and-wedding-planning',
+    },
+    {
+      name: 'QC Event School Graduate',
+      image: '/images/qc-event-school-graduate.png',
+      href: 'https://www.qceventplanning.com/free-catalog',
+    },
+  ],
 } as const
 
 export const fullAddress = `${site.address.street}, ${site.address.city} ${site.address.state} ${site.address.zip}`
@@ -58,7 +76,7 @@ export const eventTypes: EventType[] = [
     slug: 'weddings',
     title: 'Weddings',
     blurb:
-      'From the first venue walkthrough to the last dance — full-service planning for a day that looks and feels entirely like you.',
+      'From the first venue walkthrough to the last dance: full-service planning for a day that looks and feels entirely like you.',
     image: '/images/ceremony-arch.jpg',
     alt: 'A draped ceremony arch dressed with white florals on an open lawn',
   },
@@ -82,7 +100,7 @@ export const eventTypes: EventType[] = [
     slug: 'corporate',
     title: 'Corporate Events',
     blurb:
-      'Launches, galas and client dinners run to the minute — polished, on brand and completely off your plate.',
+      'Launches, galas and client dinners run to the minute. Polished, on brand and completely off your plate.',
     image: '/images/business-events.jpg',
     alt: 'Guests networking at a bright corporate reception with cocktail tables',
   },
@@ -102,7 +120,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: 'weddings',
     title: 'Wedding Services',
-    lede: 'Everything that turns a venue into a wedding — sourced, negotiated and coordinated on your behalf.',
+    lede: 'Everything that turns a venue into a wedding, sourced, negotiated and coordinated on your behalf.',
     image: '/images/bridal-bouquet.jpg',
     alt: 'A bride holding a bouquet of blush roses and eucalyptus',
     services: [
@@ -126,7 +144,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: 'parties',
     title: 'Party Services',
-    lede: 'The details guests remember — styled, installed and photographed start to finish.',
+    lede: 'The details guests remember, styled, installed and photographed start to finish.',
     image: '/images/balloons.jpg',
     alt: 'A rose gold and blush balloon installation',
     services: [
@@ -141,6 +159,11 @@ export const serviceGroups: ServiceGroup[] = [
           'We are incredibly qualified to produce outstanding balloon art for your event.',
       },
       {
+        name: 'Sweets & Dessert Tables',
+        description:
+          'Custom cakes, treats and fully styled dessert tables from our own dedicated sweets vendor, designed to match the rest of your event.',
+      },
+      {
         name: 'Event Photography',
         description:
           "We offer professional event photography services to capture the moments you won't want to forget at any special occasion.",
@@ -148,6 +171,28 @@ export const serviceGroups: ServiceGroup[] = [
     ],
   },
 ]
+
+/**
+ * Training courses Ola is preparing. Promoted as "coming soon" on Home and
+ * Services. Each course ends with a certificate.
+ */
+export const workshops = [
+  {
+    title: 'Balloon Training',
+    body: 'Garlands, arches and organic balloon installations, from sizing and colour choices to setup on the day.',
+  },
+  {
+    title: 'Decor & Styling',
+    body: 'Tablescapes, backdrops, florals and the small details that make a room feel finished.',
+  },
+  {
+    title: 'Wedding & Event Planning',
+    body: 'How a real event comes together: budgets, timelines, vendors, contracts and running the day itself.',
+  },
+]
+
+export const workshopsCertificate =
+  'Every course ends with a certificate of completion from ' + "Katalayya's Events."
 
 /** How an engagement actually runs, start to finish. */
 export const process = [
@@ -164,7 +209,7 @@ export const process = [
   {
     step: '03',
     title: 'Coordination',
-    body: 'Contracts, timelines, deliveries and walkthroughs — all tracked so nothing lands on you.',
+    body: 'Contracts, timelines, deliveries and walkthroughs, all tracked so nothing lands on you.',
   },
   {
     step: '04',

@@ -1,7 +1,7 @@
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
-import { Container, Reveal, SectionHeading } from '../components/primitives'
-import { eventTypes, serviceGroups } from '../data/site'
+import { ButtonLink, Container, Reveal, SectionHeading } from '../components/primitives'
+import { eventTypes, serviceGroups, site, workshops, workshopsCertificate } from '../data/site'
 import { CallToAction } from './Home'
 
 /** Full-bleed alternating band, one per service group. */
@@ -69,7 +69,7 @@ export default function Services() {
     <>
       <Seo
         title="Services"
-        description="Wedding planning, catering and menu selection, custom floral design, balloon art, table styling and event photography across Northern Virginia."
+        description={`Wedding planning, catering and menu selection, custom floral design, balloon art, table styling, dessert tables by ${site.sweetsVendor.name} and event photography across Northern Virginia.`}
         path="/services"
         image="/images/bridal-bouquet.jpg"
       />
@@ -78,7 +78,7 @@ export default function Services() {
         eyebrow="What we do"
         title="Services"
         lede="Full-service planning, or just the pieces you would rather not carry yourself."
-        image="/images/long-table.jpg"
+        image="/images/floral-arch.jpg"
       />
 
       {/* Event types overview */}
@@ -106,6 +106,95 @@ export default function Services() {
       {serviceGroups.map((group, i) => (
         <ServiceGroupBand key={group.id} group={group} flip={i % 2 === 1} />
       ))}
+
+      {/* Sweets partner */}
+      <section id="sweets" className="bg-ivory">
+        <Container size="wide" className="py-24 lg:py-32">
+          <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+            <Reveal>
+              <SectionHeading
+                eyebrow="Our sweets partner"
+                align="left"
+                title={
+                  <>
+                    Desserts by{' '}
+                    <span className="italic text-gold-600">{site.sweetsVendor.name}</span>
+                  </>
+                }
+                lede="We have our own dedicated sweets vendor, so your cake, treats and dessert table are designed alongside everything else. Same palette, same timeline, one point of contact."
+              />
+              <ul className="mt-10 space-y-4 border-t border-sand pt-8 text-[0.95rem] text-bark">
+                {[
+                  'Custom celebration and wedding cakes',
+                  'Styled dessert tables and favours',
+                  'Coordinated delivery and setup on the day',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-4">
+                    <span
+                      className="mt-2.5 block size-1.5 shrink-0 rotate-45 bg-gold-500"
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              {site.sweetsVendor.url && (
+                <ButtonLink href={site.sweetsVendor.url} tone="outline" className="mt-10">
+                  See {site.sweetsVendor.name}&rsquo;s work
+                </ButtonLink>
+              )}
+            </Reveal>
+            <Reveal delay={0.1}>
+              <img
+                src="/images/plated-dessert.jpg"
+                alt="A plated raspberry dessert under warm light"
+                width={900}
+                height={1100}
+                loading="lazy"
+                className="aspect-4/5 w-full object-cover"
+              />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Workshops */}
+      <section id="workshops" className="bg-cream py-24 lg:py-28">
+        <Container size="wide">
+          <SectionHeading
+            eyebrow="Coming soon"
+            title={
+              <>
+                Training &amp; <span className="italic text-gold-600">certification</span>
+              </>
+            }
+            lede="Hands-on training in balloon art, decor and wedding and event planning, taught by the team behind our events. Dates will be announced soon."
+          />
+          <ul className="mt-14 grid gap-px overflow-hidden border border-sand bg-sand md:grid-cols-3">
+            {workshops.map((workshop, i) => (
+              <Reveal as="li" key={workshop.title} delay={i * 0.08} className="bg-ivory p-9 sm:p-10">
+                <span className="inline-block border border-gold-500/50 px-3 py-1 text-[0.62rem] font-medium tracking-[0.2em] text-gold-600 uppercase">
+                  Coming soon
+                </span>
+                <h3 className="mt-6 text-2xl">{workshop.title}</h3>
+                <p className="mt-3.5 text-[0.95rem] leading-relaxed text-stone">{workshop.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="mt-10 flex items-center justify-center gap-3 text-center text-[0.95rem] text-bark">
+            <span className="block size-1.5 shrink-0 rotate-45 bg-gold-500" aria-hidden="true" />
+            {workshopsCertificate}
+          </p>
+          <div className="mt-10 text-center">
+            <ButtonLink to="/contact" tone="outline">
+              Join the waitlist
+            </ButtonLink>
+            <p className="mt-4 text-sm text-stone">
+              Choose &ldquo;Workshop waitlist&rdquo; on the contact form and we will let you know first.
+            </p>
+          </div>
+        </Container>
+      </section>
 
       {/* Also included */}
       <section className="bg-ivory py-24 lg:py-28">

@@ -27,18 +27,18 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-espresso text-ivory/70">
+    <footer className="border-t border-sand bg-cream text-stone">
       <Container size="wide" className="py-20 lg:py-24">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <img
-              src="/images/logo-mark-light.png"
+              src="/images/logo-mark.png"
               alt=""
               width={44}
               height={51}
               className="w-9"
             />
-            <p className="mt-6 font-[family-name:var(--font-display)] text-3xl text-ivory">
+            <p className="mt-6 font-[family-name:var(--font-display)] text-3xl text-espresso">
               {site.name}
             </p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">{site.intro}</p>
@@ -49,7 +49,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex size-10 items-center justify-center border border-ivory/20 text-ivory/70 transition-colors duration-500 hover:border-gold-500 hover:text-gold-300"
+                className="flex size-10 items-center justify-center border border-espresso/15 text-bark transition-colors duration-500 hover:border-gold-600 hover:text-gold-600"
               >
                 <Instagram />
               </a>
@@ -58,19 +58,36 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex size-10 items-center justify-center border border-ivory/20 text-ivory/70 transition-colors duration-500 hover:border-gold-500 hover:text-gold-300"
+                className="flex size-10 items-center justify-center border border-espresso/15 text-bark transition-colors duration-500 hover:border-gold-600 hover:text-gold-600"
               >
                 <WhatsApp />
               </a>
             </div>
+
+            <ul className="mt-8 flex items-center gap-3" aria-label="Certifications">
+              {site.certifications.map((cert) => (
+                <li key={cert.name}>
+                  <a href={cert.href} target="_blank" rel="noopener noreferrer">
+                    <img
+                      src={cert.image}
+                      alt={cert.name}
+                      width={300}
+                      height={300}
+                      loading="lazy"
+                      className="size-14 object-contain"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav aria-label="Footer">
-            <h2 className="eyebrow text-gold-300">Explore</h2>
+            <h2 className="eyebrow">Explore</h2>
             <ul className="mt-6 space-y-3 text-sm">
               {nav.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="transition-colors hover:text-gold-300">
+                  <Link to={item.to} className="transition-colors hover:text-gold-600">
                     {item.label}
                   </Link>
                 </li>
@@ -79,29 +96,31 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="eyebrow text-gold-300">Services</h2>
+            <h2 className="eyebrow">Services</h2>
             <ul className="mt-6 space-y-3 text-sm">
               <li>Weddings</li>
               <li>Engagements</li>
               <li>Gender Reveals</li>
               <li>Corporate Events</li>
               <li>Floral &amp; Balloon Design</li>
+              <li>Sweets &amp; Dessert Tables</li>
+              <li>Workshops (coming soon)</li>
             </ul>
           </div>
 
           <div>
-            <h2 className="eyebrow text-gold-300">Get in touch</h2>
+            <h2 className="eyebrow">Get in touch</h2>
             <address className="mt-6 space-y-3 text-sm not-italic">
               <p className="leading-relaxed">{fullAddress}</p>
               <p>
-                <a href={site.phoneHref} className="transition-colors hover:text-gold-300">
+                <a href={site.phoneHref} className="transition-colors hover:text-gold-600">
                   {site.phone}
                 </a>
               </p>
               <p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="transition-colors hover:text-gold-300"
+                  className="transition-colors hover:text-gold-600"
                 >
                   {site.email}
                 </a>
@@ -110,15 +129,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-ivory/12 pt-8 text-xs tracking-wide sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-sand pt-8 text-xs tracking-wide sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {site.legalName}. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <Link to="/terms" className="transition-colors hover:text-gold-300">
+            <Link to="/terms" className="transition-colors hover:text-gold-600">
               Terms &amp; Conditions
             </Link>
-            <Link to="/privacy" className="transition-colors hover:text-gold-300">
+            <Link to="/privacy" className="transition-colors hover:text-gold-600">
               Privacy
             </Link>
           </div>
