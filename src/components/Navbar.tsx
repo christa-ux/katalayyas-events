@@ -62,7 +62,7 @@ export function Navbar() {
             <Link
               to="/"
               className="flex items-center gap-3"
-              aria-label={`${site.name} — home`}
+              aria-label={`${site.name} home`}
             >
               <img
                 src={solid ? '/images/logo-mark.png' : '/images/logo-mark-light.png'}

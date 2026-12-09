@@ -18,6 +18,7 @@ const eventTypeOptions: ContactValues['eventType'][] = [
   'Gender Reveal',
   'Corporate Event',
   'Birthday / Anniversary',
+  'Workshop waitlist',
   'Other',
 ]
 
@@ -106,7 +107,7 @@ function ContactForm() {
         <span className="block size-3 rotate-45 bg-gold-500" aria-hidden="true" />
         <h3 className="mt-8 text-3xl">Thank you</h3>
         <p className="mt-4 max-w-sm text-stone">
-          Your message is on its way. We usually reply within one business day — if it is
+          Your message is on its way. We usually reply within one business day. If it is
           urgent, please call {site.phone}.
         </p>
         <Button tone="outline" className="mt-9" onClick={() => setState('idle')}>
@@ -279,7 +280,7 @@ export default function Contact() {
       <PageHero
         eyebrow="Say hello"
         title="Contact"
-        lede="Consultations are free. Tell us the date and the dream — we will take it from there."
+        lede="Consultations are free. Tell us the date and the dream, and we will take it from there."
         image="/images/toast.jpg"
       />
 

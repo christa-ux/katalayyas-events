@@ -24,7 +24,7 @@ export function PageHero({
         fetchPriority="high"
         className="absolute inset-0 size-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-espresso/40" />
+      <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/35 to-espresso/20" />
 
       <Container size="wide" className="relative">
         <motion.div

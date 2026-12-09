@@ -62,14 +62,31 @@ export default function About() {
                   </p>
                   <p className="eyebrow mt-1.5">Founder &amp; Lead Planner</p>
                 </div>
-                <img
-                  src="/images/iewp-certification.png"
-                  alt="Certified International Event & Wedding Professional (IEWP) seal"
-                  width={600}
-                  height={600}
-                  loading="lazy"
-                  className="size-16 shrink-0 object-contain sm:size-20"
-                />
+                <ul className="flex shrink-0 items-center gap-3" aria-label="Certifications">
+                  {site.certifications.map((cert) => {
+                    const badge = (
+                      <img
+                        src={cert.image}
+                        alt={cert.name}
+                        width={300}
+                        height={300}
+                        loading="lazy"
+                        className="size-16 object-contain sm:size-20"
+                      />
+                    )
+                    return (
+                      <li key={cert.name}>
+                        {cert.href ? (
+                          <a href={cert.href} target="_blank" rel="noopener noreferrer">
+                            {badge}
+                          </a>
+                        ) : (
+                          badge
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
               </div>
             </Reveal>
 
@@ -87,7 +104,7 @@ export default function About() {
 
               <div className="mt-9 space-y-6 text-[1.0625rem] leading-relaxed text-stone">
                 <p>
-                  {site.legalName} started the way most good things do — out of a passion
+                  {site.legalName} started the way most good things do: out of a passion
                   for helping other people. {site.founder} founded the company around a
                   single purpose: making sure the most significant events of a person&rsquo;s
                   life are both memorable and genuinely enjoyable for the people living
@@ -102,7 +119,7 @@ export default function About() {
                 </p>
                 <p>
                   We work with the best vendors in Northern Virginia and offer some of the
-                  most gorgeous venues around — and we would love to plan your unforgettable
+                  most gorgeous venues around, and we would love to plan your unforgettable
                   event.
                 </p>
               </div>

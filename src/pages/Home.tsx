@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { ButtonLink, Container, Reveal, SectionHeading } from '../components/primitives'
-import { eventTypes, gallery, process, site } from '../data/site'
+import { eventTypes, gallery, process, site, workshops, workshopsCertificate } from '../data/site'
 
 /* ---------------------------------------------------------------- Hero */
 
@@ -13,13 +13,14 @@ function Hero() {
     <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-espresso">
       <div className="absolute inset-0">
         <img
-          src="/images/reception-gold.jpg"
+          src="/images/ceremony-arch.jpg"
           alt=""
           fetchPriority="high"
           className={reduce ? 'size-full object-cover' : 'size-full object-cover animate-drift'}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-espresso/75 via-espresso/45 to-espresso/85" />
-        <div className="absolute inset-0 bg-espresso/15" />
+        {/* Shade only behind the copy on the left; the rest of the photo stays bright. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-espresso/65 via-espresso/30 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-espresso/30 to-transparent" />
       </div>
 
       <Container size="wide" className="relative pt-28 pb-20">
@@ -39,7 +40,7 @@ function Hero() {
 
           <p className="mt-7 max-w-xl leading-relaxed text-ivory/80 sm:mt-9 sm:text-lg">
             {site.intro} Weddings, engagements, gender reveals and corporate
-            celebrations — planned end to end, so the only thing left for you to do is
+            celebrations, planned end to end, so the only thing left for you to do is
             enjoy them.
           </p>
 
@@ -100,12 +101,13 @@ function Welcome() {
             <div className="mt-8 space-y-5 text-[1.0625rem] leading-relaxed text-stone">
               <p>
                 {site.legalName} was founded by {site.founder} out of a simple passion for
-                helping people — and a conviction that the biggest days of your life
+                helping people, and a conviction that the biggest days of your life
                 should be enjoyable for you, not just for your guests.
               </p>
               <p>
-                We work with the best vendors in Northern Virginia and offer some of the
-                most gorgeous venues around. Budget consultation, vendor coordination,
+                We work with the best vendors in Northern Virginia, including our own
+                sweets partner, {site.sweetsVendor.name}, and offer some of the most
+                gorgeous venues around. Budget consultation, vendor coordination,
                 design, and day-of management all sit with us.
               </p>
             </div>
@@ -150,7 +152,7 @@ function EventTypes() {
               Every celebration, <span className="italic text-gold-600">handled</span>
             </>
           }
-          lede="Four things we do more than anything else — though if your occasion is not on this list, we would still love to hear about it."
+          lede="Four things we do more than anything else. If your occasion is not on this list, we would still love to hear about it."
         />
 
         <ul className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
@@ -194,34 +196,26 @@ function EventTypes() {
 
 function Process() {
   return (
-    <section className="relative overflow-hidden bg-espresso py-24 text-ivory lg:py-32">
-      <img
-        src="/images/twilight-lights.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 size-full object-cover opacity-18"
-      />
-      <Container className="relative">
+    <section className="bg-blush/35 py-24 lg:py-32">
+      <Container>
         <SectionHeading
           eyebrow="How it works"
-          tone="light"
           title={
             <>
-              A calm, <span className="italic text-gold-300">unhurried</span> process
+              A calm, <span className="italic text-gold-600">unhurried</span> process
             </>
           }
           lede="Four steps between the first conversation and the last song."
         />
 
-        <ol className="mt-16 grid gap-px overflow-hidden border border-ivory/12 bg-ivory/12 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-16 grid gap-px overflow-hidden border border-sand bg-sand sm:grid-cols-2 lg:grid-cols-4">
           {process.map((item, i) => (
-            <Reveal as="li" key={item.step} delay={i * 0.09} className="bg-espresso p-9">
-              <span className="font-[family-name:var(--font-display)] text-5xl text-gold-500/45">
+            <Reveal as="li" key={item.step} delay={i * 0.09} className="bg-ivory p-9">
+              <span className="font-[family-name:var(--font-display)] text-5xl text-gold-500/60">
                 {item.step}
               </span>
-              <h3 className="mt-5 text-2xl text-ivory">{item.title}</h3>
-              <p className="mt-3.5 text-sm leading-relaxed text-ivory/65">{item.body}</p>
+              <h3 className="mt-5 text-2xl">{item.title}</h3>
+              <p className="mt-3.5 text-sm leading-relaxed text-stone">{item.body}</p>
             </Reveal>
           ))}
         </ol>
@@ -248,7 +242,7 @@ const testimonials = [
   },
   {
     quote:
-      "I really can't thank you enough for the AMAZING birthday party you organized for me. Everything turned out to be better than I could have imagined — I just wanted you to know how much I and my guests enjoyed it, you did a great job!",
+      "I really can't thank you enough for the AMAZING birthday party you organized for me. Everything turned out to be better than I could have imagined. I just wanted you to know how much I and my guests enjoyed it, you did a great job!",
     name: 'Afa',
     event: 'Birthday',
     photo: '/images/testimonials/afa.jpg',
@@ -292,12 +286,75 @@ function Testimonial() {
               <footer className="mt-6">
                 <span className="eyebrow">
                   {t.name}
-                  {t.event ? ` — ${t.event}` : ''}
+                  {t.event ? `, ${t.event}` : ''}
                 </span>
               </footer>
             </Reveal>
           ))}
         </ul>
+      </Container>
+    </section>
+  )
+}
+
+/* ------------------------------------------------- Training promo */
+
+function TrainingPromo() {
+  return (
+    <section className="bg-sand/45 py-24 lg:py-32">
+      <Container size="wide">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="relative">
+            <img
+              src="/images/balloons.jpg"
+              alt="A rose gold and blush balloon installation"
+              width={900}
+              height={675}
+              loading="lazy"
+              className="aspect-4/3 w-full object-cover"
+            />
+            <span className="absolute top-5 left-5 bg-ivory px-4 py-2 text-[0.65rem] font-medium tracking-[0.22em] text-gold-600 uppercase">
+              Coming soon
+            </span>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <p className="eyebrow">Training &amp; certification</p>
+            <h2 className="mt-5 text-4xl sm:text-5xl lg:text-[3.4rem]">
+              Learn the craft
+              <span className="block italic text-gold-600">behind the celebration</span>
+            </h2>
+            <p className="mt-7 text-[1.0625rem] leading-relaxed text-stone">
+              {site.founder.split(' ')[0]} is opening her studio to students. Hands-on
+              courses for beginners and aspiring planners alike, taught from real events.
+            </p>
+
+            <ul className="mt-9 space-y-4 border-t border-espresso/10 pt-8">
+              {workshops.map((w) => (
+                <li key={w.title} className="flex items-start gap-4 text-[0.95rem] text-bark">
+                  <span
+                    className="mt-2.5 block size-1.5 shrink-0 rotate-45 bg-gold-500"
+                    aria-hidden="true"
+                  />
+                  {w.title}
+                </li>
+              ))}
+              <li className="flex items-start gap-4 text-[0.95rem] text-stone italic">
+                <span className="mt-2.5 block size-1.5 shrink-0 rotate-45 bg-gold-500/50" aria-hidden="true" />
+                and more to come
+              </li>
+            </ul>
+
+            <p className="mt-8 text-sm font-medium text-bark">{workshopsCertificate}</p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <ButtonLink to="/contact">Join the waitlist</ButtonLink>
+              <ButtonLink to="/services" tone="outline">
+                See the courses
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </div>
       </Container>
     </section>
   )
@@ -347,39 +404,38 @@ function GalleryStrip() {
 
 export function CallToAction() {
   return (
-    <section className="relative overflow-hidden bg-espresso">
-      <img
-        src="/images/sparkler-exit.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 size-full object-cover opacity-35"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/70 to-espresso/40" />
-      <Container size="wide" className="relative py-24 lg:py-32">
-        <Reveal className="max-w-xl">
-          <p className="eyebrow text-gold-300">{site.motto}</p>
-          <h2 className="mt-5 text-4xl text-ivory sm:text-5xl lg:text-[3.6rem]">
-            Tell us about
-            <span className="block italic text-gold-300">your day</span>
-          </h2>
-          <p className="mt-7 text-ivory/75">
-            Consultations are free and there is no obligation. Share your date, your guest
-            count and what you have in mind — we will come back with a plan.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <ButtonLink
-              to="/contact"
-              tone="light"
-              className="border-gold-500 bg-gold-600 text-ivory hover:bg-ivory hover:text-espresso"
-            >
-              Book a consultation
-            </ButtonLink>
-            <ButtonLink href={site.phoneHref} tone="light">
-              {site.phone}
-            </ButtonLink>
-          </div>
-        </Reveal>
+    <section className="bg-blush/35">
+      <Container size="wide" className="py-24 lg:py-32">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="max-w-xl">
+            <p className="eyebrow">{site.motto}</p>
+            <h2 className="mt-5 text-4xl sm:text-5xl lg:text-[3.6rem]">
+              Tell us about
+              <span className="block italic text-gold-600">your day</span>
+            </h2>
+            <p className="mt-7 text-stone">
+              Consultations are free and there is no obligation. Share your date, your guest
+              count and what you have in mind, and we will come back with a plan.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <ButtonLink to="/contact">Book a consultation</ButtonLink>
+              <ButtonLink href={site.phoneHref} tone="outline">
+                {site.phone}
+              </ButtonLink>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <img
+              src="/images/sparkler-exit.jpg"
+              alt=""
+              aria-hidden="true"
+              width={900}
+              height={675}
+              loading="lazy"
+              className="aspect-4/3 w-full object-cover"
+            />
+          </Reveal>
+        </div>
       </Container>
     </section>
   )
@@ -400,6 +456,7 @@ export default function Home() {
       <EventTypes />
       <Process />
       <Testimonial />
+      <TrainingPromo />
       <GalleryStrip />
       <CallToAction />
     </>

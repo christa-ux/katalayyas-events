@@ -29,6 +29,7 @@ export const contactSchema = z.object({
     'Gender Reveal',
     'Corporate Event',
     'Birthday / Anniversary',
+    'Workshop waitlist',
     'Other',
   ]),
   eventDate: trimmed(10).optional().or(z.literal('')),
@@ -36,7 +37,7 @@ export const contactSchema = z.object({
     .regex(/^[0-9]*$/, 'Guest count must be a number.')
     .optional()
     .or(z.literal('')),
-  message: trimmed(2000).min(10, 'Tell us a little more — at least 10 characters.'),
+  message: trimmed(2000).min(10, 'Tell us a little more. At least 10 characters, please.'),
   /** Honeypot: must stay empty. Hidden from real users. */
   company: z.literal('', { message: 'Submission rejected.' }),
 })
@@ -143,7 +144,7 @@ export async function submitContact(
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: import.meta.env.VITE_FORM_ACCESS_KEY ?? undefined,
-        subject: `New enquiry — ${payload.eventType} — ${payload.name}`,
+        subject: `New enquiry: ${payload.eventType}, ${payload.name}`,
         from_name: "Katalayya's Events website",
         ...payload,
       }),
