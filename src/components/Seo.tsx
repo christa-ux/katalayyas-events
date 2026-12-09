@@ -8,7 +8,7 @@ export function Seo({
   title,
   description,
   path,
-  image = '/images/reception-gold.jpg',
+  image = '/images/work/stage-white-sofa.jpg',
   noindex = false,
 }: {
   title: string

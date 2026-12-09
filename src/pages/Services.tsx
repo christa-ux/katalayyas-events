@@ -1,7 +1,7 @@
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
 import { ButtonLink, Container, Reveal, SectionHeading } from '../components/primitives'
-import { eventTypes, serviceGroups, site, workshops, workshopsCertificate } from '../data/site'
+import { eventTypes, serviceGroups, workshops, workshopsCertificate } from '../data/site'
 import { CallToAction } from './Home'
 
 /** Full-bleed alternating band, one per service group. */
@@ -69,16 +69,16 @@ export default function Services() {
     <>
       <Seo
         title="Services"
-        description={`Wedding planning, catering and menu selection, custom floral design, balloon art, table styling, dessert tables by ${site.sweetsVendor.name} and event photography across Northern Virginia.`}
+        description={`Wedding planning, catering and menu selection, custom floral design, balloon art, table styling, dessert tables from our own sweets vendor and event photography across Northern Virginia.`}
         path="/services"
-        image="/images/bridal-bouquet.jpg"
+        image="/images/work/round-table-gold.jpg"
       />
 
       <PageHero
         eyebrow="What we do"
         title="Services"
         lede="Full-service planning, or just the pieces you would rather not carry yourself."
-        image="/images/floral-arch.jpg"
+        image="/images/work/stage-white-sofa.jpg"
       />
 
       {/* Event types overview */}
@@ -117,8 +117,7 @@ export default function Services() {
                 align="left"
                 title={
                   <>
-                    Desserts by{' '}
-                    <span className="italic text-gold-600">{site.sweetsVendor.name}</span>
+                    Cakes &amp; <span className="italic text-gold-600">dessert tables</span>
                   </>
                 }
                 lede="We have our own dedicated sweets vendor, so your cake, treats and dessert table are designed alongside everything else. Same palette, same timeline, one point of contact."
@@ -138,16 +137,11 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-              {site.sweetsVendor.url && (
-                <ButtonLink href={site.sweetsVendor.url} tone="outline" className="mt-10">
-                  See {site.sweetsVendor.name}&rsquo;s work
-                </ButtonLink>
-              )}
             </Reveal>
             <Reveal delay={0.1}>
               <img
-                src="/images/plated-dessert.jpg"
-                alt="A plated raspberry dessert under warm light"
+                src="/images/work/cake-pedestal.jpg"
+                alt="A white celebration cake on a pedestal among gold candle stands"
                 width={900}
                 height={1100}
                 loading="lazy"
@@ -229,7 +223,10 @@ export default function Services() {
         </Container>
       </section>
 
-      <CallToAction />
+      <CallToAction
+        image="/images/work/grad-balloon-arch.jpg"
+        alt="A rose gold balloon arch around a congratulations grad backdrop"
+      />
     </>
   )
 }

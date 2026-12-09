@@ -54,10 +54,10 @@ export function Reveal({
 type ButtonTone = 'gold' | 'outline' | 'light'
 
 const toneClasses: Record<ButtonTone, string> = {
-  gold: 'bg-espresso text-ivory hover:bg-gold-600 border-espresso hover:border-gold-600',
+  gold: 'bg-gold-300 text-espresso border-gold-300 hover:bg-blush hover:border-gold-500',
   outline:
-    'bg-transparent text-espresso border-espresso/25 hover:border-gold-600 hover:text-gold-600',
-  light: 'bg-ivory/0 text-ivory border-ivory/45 hover:bg-ivory hover:text-espresso',
+    'bg-transparent text-espresso border-gold-500/60 hover:bg-blush/60 hover:border-gold-500',
+  light: 'bg-ivory/0 text-ivory border-ivory/60 hover:bg-ivory hover:text-espresso',
 }
 
 const buttonBase =

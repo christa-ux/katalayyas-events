@@ -274,14 +274,14 @@ export default function Contact() {
         title="Contact"
         description={`Book a free consultation with ${site.legalName}. Call ${site.phone}, email ${site.email}, or send an enquiry from Ashburn, Virginia.`}
         path="/contact"
-        image="/images/toast.jpg"
+        image="/images/work/pink-centerpiece.jpg"
       />
 
       <PageHero
         eyebrow="Say hello"
         title="Contact"
         lede="Consultations are free. Tell us the date and the dream, and we will take it from there."
-        image="/images/toast.jpg"
+        image="/images/work/pink-centerpiece.jpg"
       />
 
       <section className="bg-ivory py-24 lg:py-32">
@@ -367,6 +367,9 @@ export default function Contact() {
                 <div className="mt-6 flex flex-wrap gap-4">
                   <ButtonLink href={site.payments.venmo} tone="outline">
                     Pay with Venmo
+                  </ButtonLink>
+                  <ButtonLink href={site.payments.paypal} tone="outline">
+                    Pay with PayPal
                   </ButtonLink>
                 </div>
                 <p className="mt-5 text-[0.95rem] text-stone">

@@ -30,13 +30,8 @@ export const site = {
   instagramHandle: '@katalayyasevents',
   payments: {
     venmo: 'https://venmo.com/u/katalayyasevents',
+    paypal: 'https://www.paypal.com/paypalme/katalayyasevents',
     zellePhone: '703-338-6879',
-  },
-  /** The sweets & dessert-table vendor Ola works with. */
-  sweetsVendor: {
-    name: 'SWEETS VENDOR NAME',
-    /** Optional Instagram or website link — leave empty for none. */
-    url: '',
   },
   certifications: [
     {
@@ -77,32 +72,32 @@ export const eventTypes: EventType[] = [
     title: 'Weddings',
     blurb:
       'From the first venue walkthrough to the last dance: full-service planning for a day that looks and feels entirely like you.',
-    image: '/images/ceremony-arch.jpg',
-    alt: 'A draped ceremony arch dressed with white florals on an open lawn',
+    image: '/images/work/bride-field.jpg',
+    alt: 'A bride in a long veil walking through golden grass with the groom',
   },
   {
     slug: 'engagements',
     title: 'Engagements',
     blurb:
       'Proposals, engagement parties and bridal showers styled with the same care as the wedding that follows.',
-    image: '/images/engagements.jpg',
-    alt: 'An outdoor engagement party under a draped canopy with pastel florals',
+    image: '/images/work/proposal.jpg',
+    alt: 'A seaside proposal surrounded by white flowers and candles',
   },
   {
     slug: 'gender-reveals',
     title: 'Gender Reveals',
     blurb:
       'Balloon installations, dessert tables and photo-ready backdrops built around one very big moment.',
-    image: '/images/gender-reveal.jpg',
-    alt: 'A pastel balloon arch backdrop set up for a gender reveal party',
+    image: '/images/work/baby-balloons.jpg',
+    alt: 'Powder blue balloons, BABY letter blocks and teddy bears for a baby celebration',
   },
   {
     slug: 'corporate',
     title: 'Corporate Events',
     blurb:
       'Launches, galas and client dinners run to the minute. Polished, on brand and completely off your plate.',
-    image: '/images/business-events.jpg',
-    alt: 'Guests networking at a bright corporate reception with cocktail tables',
+    image: '/images/work/grand-opening-arch.jpg',
+    alt: 'A blue and white balloon arch framing the entrance for a restaurant grand opening',
   },
 ]
 
@@ -121,8 +116,8 @@ export const serviceGroups: ServiceGroup[] = [
     id: 'weddings',
     title: 'Wedding Services',
     lede: 'Everything that turns a venue into a wedding, sourced, negotiated and coordinated on your behalf.',
-    image: '/images/bridal-bouquet.jpg',
-    alt: 'A bride holding a bouquet of blush roses and eucalyptus',
+    image: '/images/work/round-table-gold.jpg',
+    alt: 'A round reception table set with gold chargers, folded napkins and candles',
     services: [
       {
         name: 'Catering & Menu Selection',
@@ -145,8 +140,8 @@ export const serviceGroups: ServiceGroup[] = [
     id: 'parties',
     title: 'Party Services',
     lede: 'The details guests remember, styled, installed and photographed start to finish.',
-    image: '/images/balloons.jpg',
-    alt: 'A rose gold and blush balloon installation',
+    image: '/images/work/baby-blue-balloon-hoop.jpg',
+    alt: 'A blue and white balloon hoop with a large teddy bear',
     services: [
       {
         name: 'Table Setup',
@@ -221,31 +216,50 @@ export const process = [
 export type GalleryImage = {
   src: string
   alt: string
-  category: 'Weddings' | 'Receptions' | 'Details' | 'Celebrations'
+  category: 'Weddings' | 'Balloons' | 'Decor' | 'Celebrations'
   /** Aspect ratio hint so the masonry grid reserves the right space. */
   tall?: boolean
 }
 
-export const gallery: GalleryImage[] = [
-  { src: '/images/reception-gold.jpg', alt: 'A candlelit reception table with gold accents and deep red florals', category: 'Receptions' },
-  { src: '/images/ceremony-arch.jpg', alt: 'A draped ceremony arch on an open lawn', category: 'Weddings', tall: true },
-  { src: '/images/place-setting.jpg', alt: 'A linen place setting finished with a sprig of rosemary', category: 'Details' },
-  { src: '/images/floral-arch.jpg', alt: 'A white and blush floral arrangement on a garden arch', category: 'Weddings', tall: true },
-  { src: '/images/long-table.jpg', alt: 'A long banquet table set with coloured glassware and shared plates', category: 'Receptions' },
-  { src: '/images/bridal-bouquet.jpg', alt: 'A bridal bouquet of blush roses and eucalyptus', category: 'Details' },
-  { src: '/images/sparkler-exit.jpg', alt: 'Guests raising sparklers as the couple passes through', category: 'Celebrations', tall: true },
-  { src: '/images/garden-dinner.jpg', alt: 'An outdoor dinner under strung festoon lighting', category: 'Receptions' },
-  { src: '/images/toast.jpg', alt: 'Two guests touching champagne glasses in a toast', category: 'Celebrations' },
-  { src: '/images/couple-field.jpg', alt: 'A couple walking hand in hand through a field at golden hour', category: 'Weddings', tall: true },
-  { src: '/images/babys-breath.jpg', alt: "Baby's breath in a hanging glass jar against weathered wood", category: 'Details' },
-  { src: '/images/plated-dessert.jpg', alt: 'A plated raspberry dessert under warm restaurant light', category: 'Details' },
-  { src: '/images/live-band.jpg', alt: 'A live band playing strings outdoors at a reception', category: 'Celebrations' },
-  { src: '/images/twilight-lights.jpg', alt: 'Festoon lights strung between trees at twilight', category: 'Receptions', tall: true },
-  { src: '/images/bride-portrait.jpg', alt: 'A bride holding a garden-style bouquet', category: 'Weddings' },
-  { src: '/images/balloons.jpg', alt: 'A rose gold and blush balloon installation', category: 'Celebrations' },
-  { src: '/images/rustic-table.jpg', alt: 'A place setting with a white bloom on a rustic wooden table', category: 'Details' },
-  { src: '/images/celebration.jpg', alt: 'Friends cheering around an outdoor table strung with lights', category: 'Celebrations' },
-  { src: '/images/cocktail.jpg', alt: 'A signature cocktail garnished and served at a bar', category: 'Details' },
+/**
+ * Ola's own events, as web-sized copies. Every photo appears in exactly one
+ * place on the site: photos used on other pages are not repeated here.
+ */
+const w = (name: string) => `/images/work/${name}.jpg`
+
+/** The six photos in the home page "Recent work" strip. */
+export const homeHighlights: GalleryImage[] = [
+  { src: w('stage-ruffle'), alt: 'A ruffled white stage with a sofa, candles and a chandelier', category: 'Decor' },
+  { src: w('rainbow-balloon-arch'), alt: 'A rainbow balloon arch over two gold pedestals', category: 'Balloons' },
+  { src: w('ring-tray'), alt: 'An engraved mirror ring tray with white roses and gold ring boxes', category: 'Weddings' },
+  { src: w('columns-sofa'), alt: 'A white sofa before golden columns, greenery and lemon trees', category: 'Decor' },
+  { src: w('grad-2025-marquee'), alt: 'Light-up GRAD 2025 marquee letters with pink and gold balloons', category: 'Balloons' },
+  { src: w('yacht-wedding'), alt: 'A bride and groom on the bow of a yacht', category: 'Weddings' },
 ]
 
-export const galleryCategories = ['All', 'Weddings', 'Receptions', 'Details', 'Celebrations'] as const
+export const gallery: GalleryImage[] = [
+  { src: w('staircase-garland'), alt: 'A staircase dressed in greenery garlands and white draping', category: 'Decor', tall: true },
+  { src: w('blue-chrome-balloon-hoop'), alt: 'A chrome blue and silver balloon garland on a gold hoop', category: 'Balloons', tall: true },
+  { src: w('couple-sunset-sea'), alt: 'A couple embracing on the rocks by the sea at sunset', category: 'Weddings', tall: true },
+  { src: w('red-sweetheart'), alt: 'Two white chairs before a draped backdrop with deep red roses', category: 'Decor' },
+  { src: w('sweet-16'), alt: 'A pink balloon sweet sixteen setup with a draped canopy and tents', category: 'Balloons' },
+  { src: w('henna-ring'), alt: 'A henna-painted hand wearing a wedding ring resting on the groom’s hand', category: 'Weddings', tall: true },
+  { src: w('fringe-table'), alt: 'An outdoor dinner table under white fringe canopies and string lights', category: 'Decor', tall: true },
+  { src: w('grad-2023-stage'), alt: 'A green and gold graduation stage with marquee numbers and balloons', category: 'Celebrations' },
+  { src: w('yacht-bride'), alt: 'A bride and groom relaxing on the deck of a yacht', category: 'Weddings', tall: true },
+  { src: w('grad-balloon-arch-blue'), alt: 'A black, silver and gold balloon arch around a congratulations grad backdrop', category: 'Balloons' },
+  { src: w('table-orange-runner'), alt: 'A low dinner table with a rust runner, gold plates and dried florals', category: 'Decor', tall: true },
+  { src: w('grad-welcome-sign'), alt: 'A floral graduation party welcome sign on an easel', category: 'Celebrations', tall: true },
+  { src: w('bw-bouquet'), alt: 'A black and white portrait of a bride holding her rose bouquet', category: 'Weddings' },
+  { src: w('lit-entrance'), alt: 'An entrance lined with glowing crystal chandeliers and greenery at dusk', category: 'Decor' },
+  { src: w('balloon-prep'), alt: 'Building a pink and chrome balloon installation by hand', category: 'Balloons', tall: true },
+  { src: w('couple-seaside'), alt: 'A couple embracing by the sea', category: 'Weddings', tall: true },
+  { src: w('green-table-reception'), alt: 'A reception hall with gold chairs and emerald napkins', category: 'Celebrations', tall: true },
+  { src: w('reception-night'), alt: 'An evening reception with long tables, greenery and candlelight', category: 'Decor' },
+  { src: w('henna-hands'), alt: 'Henna-painted hands showing wedding rings against an embroidered dress', category: 'Weddings', tall: true },
+  { src: w('grad-photo-easel'), alt: 'A framed graduate portrait on an easel with blush flowers', category: 'Celebrations', tall: true },
+  { src: w('bride-field-golden'), alt: 'A bride holding her bouquet in a golden field', category: 'Weddings' },
+  { src: w('cocktail-lawn'), alt: 'Lilac draped cocktail tables set up on a backyard lawn', category: 'Celebrations', tall: true },
+]
+
+export const galleryCategories = ['All', 'Weddings', 'Balloons', 'Decor', 'Celebrations'] as const
