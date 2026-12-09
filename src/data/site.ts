@@ -53,6 +53,7 @@ export const nav = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Gallery', to: '/gallery' },
+  { label: 'Gift Baskets', to: '/gift-baskets' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ] as const
@@ -154,15 +155,104 @@ export const serviceGroups: ServiceGroup[] = [
           'We are incredibly qualified to produce outstanding balloon art for your event.',
       },
       {
-        name: 'Sweets & Dessert Tables',
-        description:
-          'Custom cakes, treats and fully styled dessert tables from our own dedicated sweets vendor, designed to match the rest of your event.',
-      },
-      {
         name: 'Event Photography',
         description:
           "We offer professional event photography services to capture the moments you won't want to forget at any special occasion.",
       },
+    ],
+  },
+]
+
+/**
+ * ROYA by Katalayya: the luxury gift basket line under Katalayya's Events.
+ * Photos are AI-generated sample designs, so the page says so. Collections
+ * without a photo yet show a "photos coming soon" panel.
+ */
+export const roya = {
+  name: 'ROYA',
+  fullName: 'ROYA by Katalayya',
+  tagline: 'The Art of Gifting',
+}
+
+export type GiftCollection = {
+  name: string
+  occasions: string
+  body: string
+  images: { src: string; alt: string }[]
+}
+
+export const giftCollections: GiftCollection[] = [
+  {
+    name: 'Little Royals',
+    occasions: 'Newborn & baby shower',
+    body: 'Soft blankets, plush bears, booties and keepsakes to welcome the newest little royal.',
+    images: [
+      { src: '/images/work/basket-baby-girl.jpg', alt: 'A baby girl gift basket with a teddy bear, pink blankets and flowers' },
+      { src: '/images/work/basket-baby-boy.jpg', alt: 'A baby boy gift basket with a teddy bear, blue blankets and booties' },
+    ],
+  },
+  {
+    name: 'Forever Yours',
+    occasions: 'Engagements, weddings & anniversaries',
+    body: 'Romantic arrangements for the couple, from the proposal to every anniversary after.',
+    images: [
+      { src: '/images/work/basket-engagement.jpg', alt: 'An engagement gift basket with champagne, coupe glasses, blush flowers, chocolates and a congratulations card' },
+    ],
+  },
+  {
+    name: 'Birthday Magic',
+    occasions: 'Birthdays',
+    body: 'Bubbly, cake, macarons and fresh flowers, plus personalized balloon gifts styled with the same artistry as our event installations.',
+    images: [
+      { src: '/images/work/basket-birthday.jpg', alt: 'A birthday gift basket with pink bubbly, a mini cake, macarons, a candle and peach and pink flowers' },
+    ],
+  },
+  {
+    name: 'The Graduate',
+    occasions: 'Graduation',
+    body: 'Keepsakes, treats and a congratulations worth framing, to celebrate the milestone.',
+    images: [
+      { src: '/images/work/basket-graduation.jpg', alt: 'A graduation gift basket with white flowers, a tumbler and a congratulations card' },
+    ],
+  },
+  {
+    name: 'For Her',
+    occasions: 'For the woman in your life',
+    body: 'Flowers, chocolates, perfume and luxury accessories, wrapped to impress.',
+    images: [
+      { src: '/images/work/basket-mothers-day.jpg', alt: 'A gift basket for her with pink flowers, a mug, candles and a cosy blanket' },
+    ],
+  },
+  {
+    name: 'For Him',
+    occasions: 'For the man in your life',
+    body: 'Sophisticated, masculine arrangements with grooming essentials and refined treats.',
+    images: [
+      { src: '/images/work/basket-for-him.jpg', alt: 'A brown and gold gift basket for him with grooming products and snacks' },
+    ],
+  },
+  {
+    name: 'Seasonal Elegance',
+    occasions: 'Christmas, Easter, Ramadan, Eid & Thanksgiving',
+    body: 'Festive collections that change with the calendar, dressed for each holiday.',
+    images: [
+      { src: '/images/work/basket-christmas.jpg', alt: 'A Christmas gift basket with a plaid blanket, a mug, candles and pine' },
+    ],
+  },
+  {
+    name: 'With Love',
+    occasions: "Mother's Day, Father's Day & Valentine's Day",
+    body: 'Heartfelt gifts for the people who mean the most, on the days made for saying so.',
+    images: [
+      { src: '/images/work/basket-valentines.jpg', alt: "A Valentine's gift basket with red and pink roses, chocolates and a candle" },
+    ],
+  },
+  {
+    name: 'Thinking of You',
+    occasions: 'Get well soon & appreciation',
+    body: 'Comforting, uplifting gifts for a speedy recovery or a sincere thank you.',
+    images: [
+      { src: '/images/work/basket-get-well.jpg', alt: 'A get well soon gift basket with a sage blanket, tea, honey, a candle, bath soak and fresh flowers' },
     ],
   },
 ]

@@ -6,6 +6,7 @@ import Home from './pages/Home'
 // Home ships in the main bundle; everything else loads on demand.
 const Services = lazy(() => import('./pages/Services'))
 const Gallery = lazy(() => import('./pages/Gallery'))
+const GiftBaskets = lazy(() => import('./pages/GiftBaskets'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Legal = lazy(() => import('./pages/Legal'))
@@ -38,6 +39,14 @@ export default function App() {
           element={
             <Suspense fallback={<PageFallback />}>
               <Gallery />
+            </Suspense>
+          }
+        />
+        <Route
+          path="gift-baskets"
+          element={
+            <Suspense fallback={<PageFallback />}>
+              <GiftBaskets />
             </Suspense>
           }
         />

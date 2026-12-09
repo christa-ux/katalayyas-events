@@ -1,7 +1,7 @@
 import { Seo } from '../components/Seo'
 import { PageHero } from '../components/PageHero'
 import { ButtonLink, Container, Reveal, SectionHeading } from '../components/primitives'
-import { eventTypes, serviceGroups, workshops, workshopsCertificate } from '../data/site'
+import { eventTypes, giftCollections, roya, serviceGroups, workshops, workshopsCertificate } from '../data/site'
 import { CallToAction } from './Home'
 
 /** Full-bleed alternating band, one per service group. */
@@ -140,13 +140,51 @@ export default function Services() {
             </Reveal>
             <Reveal delay={0.1}>
               <img
-                src="/images/work/cake-pedestal.jpg"
-                alt="A white celebration cake on a pedestal among gold candle stands"
-                width={900}
-                height={1100}
+                src="/images/work/cake-bouquet.jpg"
+                alt="A white frosted celebration cake beside a bouquet of cream roses"
+                width={1600}
+                height={1066}
                 loading="lazy"
-                className="aspect-4/5 w-full object-cover"
+                className="aspect-4/5 w-full object-cover object-[28%_50%]"
               />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* ROYA gift baskets: a short introduction that points to the full collection page. */}
+      <section id="gift-baskets" className="bg-blush/35 py-24 lg:py-28">
+        <Container size="wide">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <Reveal>
+              <SectionHeading
+                eyebrow="Gift baskets"
+                align="left"
+                title={
+                  <>
+                    {roya.name} <span className="italic text-gold-600">by Katalayya</span>
+                  </>
+                }
+                lede={`${roya.tagline}. Our luxury gift basket line, made to order for every occasion, with the same eye for detail we bring to every event.`}
+              />
+              <ButtonLink to="/gift-baskets" className="mt-10">
+                Explore the collections
+              </ButtonLink>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <ul className="grid gap-x-10 border-t border-gold-500/30 sm:grid-cols-2">
+                {giftCollections.map((collection) => (
+                  <li
+                    key={collection.name}
+                    className="border-b border-gold-500/30 py-4"
+                  >
+                    <span className="font-[family-name:var(--font-display)] text-xl text-espresso">
+                      {collection.name}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-stone">{collection.occasions}</span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
         </Container>
