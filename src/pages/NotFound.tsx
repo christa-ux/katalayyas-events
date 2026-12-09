@@ -11,33 +11,19 @@ export default function NotFound() {
         noindex
       />
 
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-espresso">
-        <img
-          src="/images/twilight-lights.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 size-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/50" />
-
-        <Container className="relative text-center">
-          <p className="eyebrow text-gold-300">Error 404</p>
-          <h1 className="mt-6 text-6xl text-ivory sm:text-7xl">
+      <section className="flex min-h-[100svh] items-center bg-cream pt-24">
+        <Container className="text-center">
+          <p className="eyebrow">Error 404</p>
+          <h1 className="mt-6 text-6xl sm:text-7xl">
             This page has
-            <span className="block italic text-gold-300">slipped away</span>
+            <span className="block italic text-gold-600">slipped away</span>
           </h1>
-          <p className="mx-auto mt-7 max-w-md text-ivory/70">
+          <p className="mx-auto mt-7 max-w-md text-stone">
             The link may be out of date. Let&rsquo;s get you back to something beautiful.
           </p>
           <div className="mt-11 flex flex-wrap justify-center gap-4">
-            <ButtonLink
-              to="/"
-              tone="light"
-              className="border-gold-500 bg-gold-600 text-ivory hover:bg-ivory hover:text-espresso"
-            >
-              Back home
-            </ButtonLink>
-            <ButtonLink to="/contact" tone="light">
+            <ButtonLink to="/">Back home</ButtonLink>
+            <ButtonLink to="/contact" tone="outline">
               Contact us
             </ButtonLink>
           </div>

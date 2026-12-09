@@ -32,14 +32,14 @@ export default function About() {
         title="About"
         description={`${site.legalName} was founded by ${site.founder} in Ashburn, Virginia, out of a passion for helping people celebrate the biggest moments of their lives.`}
         path="/about"
-        image="/images/couple-field.jpg"
+        image="/images/work/couple-field.jpg"
       />
 
       <PageHero
         eyebrow="Our story"
         title="About"
         lede={site.motto}
-        image="/images/couple-field.jpg"
+        image="/images/work/couple-field.jpg"
       />
 
       {/* Founder */}
@@ -48,8 +48,8 @@ export default function About() {
           <div className="grid items-start gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
             <Reveal>
               <img
-                src="/images/bride-portrait.jpg"
-                alt="A bride holding a garden-style bouquet before the ceremony"
+                src="/images/work/welcome-arch.jpg"
+                alt="A gold welcome arch with white draping and candles at a wedding reception"
                 width={700}
                 height={900}
                 loading="lazy"
@@ -193,7 +193,10 @@ export default function About() {
         </Container>
       </section>
 
-      <CallToAction />
+      <CallToAction
+        image="/images/work/henna-bouquet.jpg"
+        alt="A henna-painted hand holding a bouquet of cream roses"
+      />
     </>
   )
 }

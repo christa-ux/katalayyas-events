@@ -15,8 +15,9 @@
   --color-gold-500: #b8955a;
   --color-gold-600: #9a7c45;
   --color-gold-300: #d8c295;
-  --color-espresso: #1c1a17;
-  --color-bark: #3a342c;
+  /* Softened from near-black so the site reads lighter overall. */
+  --color-espresso: #3e342d;
+  --color-bark: #574c42;
   --color-stone: #6f675b;
   --color-blush: #e9d9d2;
 

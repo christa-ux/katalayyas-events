@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { ButtonLink, Container, Reveal, SectionHeading } from '../components/primitives'
-import { eventTypes, gallery, process, site, workshops, workshopsCertificate } from '../data/site'
+import { eventTypes, homeHighlights, process, site, workshops, workshopsCertificate } from '../data/site'
 
 /* ---------------------------------------------------------------- Hero */
 
@@ -10,57 +10,61 @@ function Hero() {
   const reduce = useReducedMotion()
 
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-espresso">
-      <div className="absolute inset-0">
-        <img
-          src="/images/ceremony-arch.jpg"
-          alt=""
-          fetchPriority="high"
-          className={reduce ? 'size-full object-cover' : 'size-full object-cover animate-drift'}
-        />
-        {/* Shade only behind the copy on the left; the rest of the photo stays bright. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-espresso/65 via-espresso/30 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-espresso/30 to-transparent" />
-      </div>
+    <section className="overflow-hidden bg-cream pt-24 lg:pt-28">
+      <Container size="wide" className="py-12 lg:py-20">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+          <motion.div
+            className="max-w-2xl"
+            initial={reduce ? false : { opacity: 0, y: 34 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="eyebrow">Ashburn, Virginia &middot; Est. 2019</p>
 
-      <Container size="wide" className="relative pt-28 pb-20">
-        <motion.div
-          className="max-w-3xl"
-          initial={reduce ? false : { opacity: 0, y: 34 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="eyebrow text-gold-300">Ashburn, Virginia &middot; Est. 2019</p>
+            <h1 className="mt-6 text-[2.6rem] leading-[1.04] sm:mt-7 sm:text-7xl lg:text-[5.2rem]">
+              Creating
+              <span className="block italic text-gold-600">Unforgettable</span>
+              Memories
+            </h1>
 
-          <h1 className="mt-6 text-[2.6rem] leading-[1.04] text-ivory sm:mt-7 sm:text-7xl lg:text-[5.6rem]">
-            Creating
-            <span className="block italic text-gold-300">Unforgettable</span>
-            Memories
-          </h1>
+            <p className="mt-7 max-w-xl leading-relaxed text-stone sm:mt-9 sm:text-lg">
+              {site.intro} Weddings, engagements, balloon installations and every kind of
+              celebration, planned end to end, so the only thing left for you to do is
+              enjoy them.
+            </p>
 
-          <p className="mt-7 max-w-xl leading-relaxed text-ivory/80 sm:mt-9 sm:text-lg">
-            {site.intro} Weddings, engagements, gender reveals and corporate
-            celebrations, planned end to end, so the only thing left for you to do is
-            enjoy them.
-          </p>
+            <div className="mt-9 flex flex-wrap gap-4 sm:mt-11">
+              <ButtonLink to="/contact">Start Planning</ButtonLink>
+              <ButtonLink to="/gallery" tone="outline">
+                View the Gallery
+              </ButtonLink>
+            </div>
+          </motion.div>
 
-          <div className="mt-9 flex flex-wrap gap-4 sm:mt-11">
-            <ButtonLink to="/contact" tone="light" className="border-gold-500 bg-gold-600 text-ivory hover:bg-ivory hover:text-espresso">
-              Start Planning
-            </ButtonLink>
-            <ButtonLink to="/gallery" tone="light">
-              View the Gallery
-            </ButtonLink>
-          </div>
-        </motion.div>
+          <motion.div
+            className="relative pb-10 sm:pb-14"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <img
+              src="/images/work/floral-arch-sea.jpg"
+              alt="A couple dancing under a white floral arch by the sea at sunset"
+              fetchPriority="high"
+              width={1212}
+              height={1460}
+              className="ml-auto aspect-4/5 w-full object-cover sm:w-[85%]"
+            />
+            <img
+              src="/images/work/sage-balloon-garland.jpg"
+              alt="A sage green, white and gold balloon garland on a round backdrop"
+              width={896}
+              height={831}
+              className="absolute bottom-0 left-0 hidden aspect-square w-44 border-8 border-cream object-cover sm:block lg:w-56"
+            />
+          </motion.div>
+        </div>
       </Container>
-
-      <div className="absolute inset-x-0 bottom-8 hidden justify-center sm:flex">
-        <span className="eyebrow flex flex-col items-center gap-3 text-ivory/45">
-          Scroll
-          <span className="block h-12 w-px bg-gradient-to-b from-ivory/50 to-transparent" />
-        </span>
-      </div>
     </section>
   )
 }
@@ -74,15 +78,15 @@ function Welcome() {
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <Reveal className="relative">
             <img
-              src="/images/floral-arch.jpg"
-              alt="A white and blush floral arrangement dressing a garden arch"
-              width={800}
-              height={550}
+              src="/images/work/table-candles.jpg"
+              alt="A round reception table with a tall gold candelabra and gold chargers"
+              width={1200}
+              height={1600}
               loading="lazy"
               className="aspect-4/5 w-full object-cover"
             />
             <img
-              src="/images/rustic-table.jpg"
+              src="/images/work/gold-place-setting.jpg"
               alt=""
               width={400}
               height={400}
@@ -106,8 +110,8 @@ function Welcome() {
               </p>
               <p>
                 We work with the best vendors in Northern Virginia, including our own
-                sweets partner, {site.sweetsVendor.name}, and offer some of the most
-                gorgeous venues around. Budget consultation, vendor coordination,
+                sweets partner, and offer some of the most gorgeous
+                venues around. Budget consultation, vendor coordination,
                 design, and day-of management all sit with us.
               </p>
             </div>
@@ -171,7 +175,7 @@ function EventTypes() {
                     loading="lazy"
                     className="aspect-4/5 w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-107"
                   />
-                  <span className="absolute inset-0 bg-espresso/0 transition-colors duration-700 group-hover:bg-espresso/12" />
+                  <span className="absolute inset-0 bg-espresso/0 transition-colors duration-700 group-hover:bg-ivory/10" />
                 </div>
                 <div className="px-7 pt-7 pb-9">
                   <h3 className="text-2xl transition-colors duration-500 group-hover:text-gold-600">
@@ -306,8 +310,8 @@ function TrainingPromo() {
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             <img
-              src="/images/balloons.jpg"
-              alt="A rose gold and blush balloon installation"
+              src="/images/work/balloon-training.jpg"
+              alt="A Katalayya's Events team member building a pink and chrome balloon installation"
               width={900}
               height={675}
               loading="lazy"
@@ -363,7 +367,7 @@ function TrainingPromo() {
 /* -------------------------------------------------------- Gallery strip */
 
 function GalleryStrip() {
-  const preview = gallery.slice(0, 6)
+  const preview = homeHighlights
 
   return (
     <section className="bg-cream pt-24 pb-24 lg:pt-32 lg:pb-32">
@@ -402,7 +406,8 @@ function GalleryStrip() {
 
 /* ---------------------------------------------------------------- CTA */
 
-export function CallToAction() {
+/** Closing banner shared by most pages; each page passes its own photo so none repeat. */
+export function CallToAction({ image, alt }: { image: string; alt: string }) {
   return (
     <section className="bg-blush/35">
       <Container size="wide" className="py-24 lg:py-32">
@@ -426,9 +431,8 @@ export function CallToAction() {
           </Reveal>
           <Reveal delay={0.1}>
             <img
-              src="/images/sparkler-exit.jpg"
-              alt=""
-              aria-hidden="true"
+              src={image}
+              alt={alt}
               width={900}
               height={675}
               loading="lazy"
@@ -458,7 +462,10 @@ export default function Home() {
       <Testimonial />
       <TrainingPromo />
       <GalleryStrip />
-      <CallToAction />
+      <CallToAction
+        image="/images/work/sofa-candles.jpg"
+        alt="A cream sofa framed by tall gold candle stands"
+      />
     </>
   )
 }

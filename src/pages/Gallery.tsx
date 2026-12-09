@@ -51,7 +51,7 @@ function Lightbox({
 
   return (
     <motion.div
-      className="fixed inset-0 z-80 flex items-center justify-center bg-espresso/94 p-4 backdrop-blur-md sm:p-10"
+      className="fixed inset-0 z-80 flex items-center justify-center bg-ivory/97 p-4 backdrop-blur-md sm:p-10"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -64,7 +64,7 @@ function Lightbox({
         type="button"
         onClick={onClose}
         aria-label="Close viewer"
-        className="absolute top-5 right-5 z-10 p-3 text-ivory/70 transition-colors hover:text-gold-300"
+        className="absolute top-5 right-5 z-10 p-3 text-bark/70 transition-colors hover:text-gold-600"
         autoFocus
       >
         <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true">
@@ -76,7 +76,7 @@ function Lightbox({
         type="button"
         onClick={prev}
         aria-label="Previous image"
-        className="absolute left-2 z-10 p-4 text-ivory/60 transition-colors hover:text-gold-300 sm:left-6"
+        className="absolute left-2 z-10 p-4 text-bark/60 transition-colors hover:text-gold-600 sm:left-6"
       >
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M15 4l-8 8 8 8" stroke="currentColor" strokeWidth="1.2" />
@@ -86,7 +86,7 @@ function Lightbox({
         type="button"
         onClick={next}
         aria-label="Next image"
-        className="absolute right-2 z-10 p-4 text-ivory/60 transition-colors hover:text-gold-300 sm:right-6"
+        className="absolute right-2 z-10 p-4 text-bark/60 transition-colors hover:text-gold-600 sm:right-6"
       >
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M9 4l8 8-8 8" stroke="currentColor" strokeWidth="1.2" />
@@ -105,9 +105,9 @@ function Lightbox({
           alt={image.alt}
           className="max-h-[76vh] w-auto object-contain"
         />
-        <figcaption className="mt-5 text-center text-sm text-ivory/60">
+        <figcaption className="mt-5 text-center text-sm text-stone">
           {image.alt}
-          <span className="mt-1.5 block text-[0.65rem] tracking-[0.2em] text-gold-300 uppercase">
+          <span className="mt-1.5 block text-[0.65rem] tracking-[0.2em] text-gold-600 uppercase">
             {image.category} &middot; {index + 1} / {images.length}
           </span>
         </figcaption>
@@ -133,14 +133,14 @@ export default function Gallery() {
         title="Gallery"
         description={`Weddings, receptions and celebrations planned and styled by ${site.legalName} across Northern Virginia.`}
         path="/gallery"
-        image="/images/ceremony-arch.jpg"
+        image="/images/work/stage-white-sofa.jpg"
       />
 
       <PageHero
         eyebrow="Portfolio"
         title="Gallery"
         lede="A look at the tables, arches, installations and moments we have put together."
-        image="/images/garden-dinner.jpg"
+        image="/images/work/long-table-gold.jpg"
       />
 
       <section className="bg-ivory py-20 lg:py-24">
@@ -162,7 +162,7 @@ export default function Gallery() {
                 className={cx(
                   'border px-6 py-2.5 text-[0.68rem] font-medium tracking-[0.2em] uppercase transition-all duration-500',
                   filter === category
-                    ? 'border-espresso bg-espresso text-ivory'
+                    ? 'border-gold-300 bg-gold-300 text-espresso'
                     : 'border-sand text-stone hover:border-gold-500 hover:text-gold-600',
                 )}
               >
@@ -200,8 +200,8 @@ export default function Gallery() {
                         image.tall ? 'aspect-3/4' : 'aspect-4/3',
                       )}
                     />
-                    <span className="absolute inset-0 flex items-end bg-gradient-to-t from-espresso/70 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100">
-                      <span className="p-6 text-left text-[0.65rem] tracking-[0.2em] text-ivory uppercase">
+                    <span className="absolute inset-0 flex items-end bg-gradient-to-t from-ivory/90 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100">
+                      <span className="p-6 text-left text-[0.65rem] tracking-[0.2em] text-espresso uppercase">
                         {image.category}
                       </span>
                     </span>
@@ -224,7 +224,10 @@ export default function Gallery() {
         )}
       </AnimatePresence>
 
-      <CallToAction />
+      <CallToAction
+        image="/images/work/cake-bouquet.jpg"
+        alt="A white cake beside a bouquet of cream roses"
+      />
     </>
   )
 }

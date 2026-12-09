@@ -5,16 +5,11 @@ import { nav, site } from '../data/site'
 import { Container } from './primitives'
 import { cx } from '../lib/cx'
 
-/**
- * The nav sits transparently over the hero on the home page and turns solid
- * once the user scrolls (or on any other route, which has no hero).
- */
+/** Light, solid nav on every page; it tightens slightly once the user scrolls. */
 export function Navbar() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-
-  const overHero = pathname === '/'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -32,14 +27,13 @@ export function Navbar() {
     }
   }, [open])
 
-  const solid = scrolled || !overHero
-  const linkColor = solid ? 'text-bark' : 'text-ivory'
+  const linkColor = 'text-bark'
 
   return (
     <>
       <a
         href="#main"
-        className="sr-only-focusable fixed top-4 left-4 z-100 bg-espresso px-5 py-3 text-xs tracking-[0.2em] text-ivory uppercase"
+        className="sr-only-focusable fixed top-4 left-4 z-100 bg-gold-300 px-5 py-3 text-xs tracking-[0.2em] text-espresso uppercase"
       >
         Skip to content
       </a>
@@ -47,16 +41,14 @@ export function Navbar() {
       <header
         className={cx(
           'fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
-          solid
-            ? 'border-b border-sand/60 bg-ivory/92 backdrop-blur-xl'
-            : 'border-b border-transparent bg-gradient-to-b from-black/45 to-transparent',
+          'border-b border-sand/60 bg-ivory/92 backdrop-blur-xl',
         )}
       >
         <Container size="wide">
           <div
             className={cx(
               'flex items-center justify-between transition-all duration-700',
-              solid ? 'h-18' : 'h-24',
+              scrolled ? 'h-18' : 'h-22',
             )}
           >
             <Link
@@ -65,14 +57,11 @@ export function Navbar() {
               aria-label={`${site.name} home`}
             >
               <img
-                src={solid ? '/images/logo-mark.png' : '/images/logo-mark-light.png'}
+                src="/images/logo-mark.png"
                 alt=""
                 width={40}
                 height={46}
-                className={cx(
-                  'w-8 transition-all duration-700 sm:w-9',
-                  solid ? 'opacity-100' : 'opacity-95',
-                )}
+                className="w-8 transition-all duration-700 sm:w-9"
               />
               <span className="leading-none">
                 <span
@@ -86,7 +75,7 @@ export function Navbar() {
                 <span
                   className={cx(
                     'block text-[0.55rem] tracking-[0.34em] uppercase transition-colors duration-700',
-                    solid ? 'text-gold-600' : 'text-ivory/75',
+                    'text-gold-600',
                   )}
                 >
                   Events &amp; Weddings
@@ -115,12 +104,7 @@ export function Navbar() {
               ))}
               <a
                 href={site.phoneHref}
-                className={cx(
-                  'border px-6 py-2.5 text-[0.68rem] font-medium tracking-[0.2em] uppercase transition-all duration-500',
-                  solid
-                    ? 'border-espresso/25 text-bark hover:border-gold-600 hover:text-gold-600'
-                    : 'border-ivory/45 text-ivory hover:bg-ivory hover:text-espresso',
-                )}
+                className="border border-gold-500/60 px-6 py-2.5 text-[0.68rem] font-medium tracking-[0.2em] text-bark uppercase transition-all duration-500 hover:border-gold-500 hover:bg-blush/60"
               >
                 {site.phone}
               </a>
@@ -152,7 +136,7 @@ export function Navbar() {
             transition={{ duration: 0.3 }}
           >
             <div
-              className="absolute inset-0 bg-espresso/60"
+              className="absolute inset-0 bg-espresso/25"
               onClick={() => setOpen(false)}
               aria-hidden="true"
             />

@@ -26,7 +26,7 @@ const structuredData = {
   url: site.origin,
   telephone: `+1-${site.phone}`,
   email: site.email,
-  image: `${site.origin}/images/reception-gold.jpg`,
+  image: `${site.origin}/images/work/stage-white-sofa.jpg`,
   logo: `${site.origin}/images/logo-mark.png`,
   founder: { '@type': 'Person', name: site.founder },
   address: {

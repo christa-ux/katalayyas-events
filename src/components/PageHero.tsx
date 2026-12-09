@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Container } from './primitives'
 
-/** The compact banner every non-home page opens with. */
+/** The light opening band every non-home page starts with: copy beside a photo. */
 export function PageHero({
   eyebrow,
   title,
@@ -16,27 +16,37 @@ export function PageHero({
   const reduce = useReducedMotion()
 
   return (
-    <section className="relative flex min-h-[58vh] items-end overflow-hidden bg-espresso pt-32 pb-16 lg:min-h-[62vh] lg:pb-20">
-      <img
-        src={image}
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/35 to-espresso/20" />
+    <section className="bg-cream pt-24 lg:pt-28">
+      <Container size="wide" className="py-12 lg:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <motion.div
+            className="max-w-xl"
+            initial={reduce ? false : { opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="eyebrow">{eyebrow}</p>
+            <h1 className="mt-5 text-5xl sm:text-6xl lg:text-7xl">{title}</h1>
+            {lede && <p className="mt-6 max-w-lg text-lg text-stone">{lede}</p>}
+          </motion.div>
 
-      <Container size="wide" className="relative">
-        <motion.div
-          className="max-w-2xl"
-          initial={reduce ? false : { opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="eyebrow text-gold-300">{eyebrow}</p>
-          <h1 className="mt-5 text-5xl text-ivory sm:text-6xl lg:text-7xl">{title}</h1>
-          {lede && <p className="mt-6 max-w-lg text-lg text-ivory/75">{lede}</p>}
-        </motion.div>
+          <motion.div
+            className="overflow-hidden"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <img
+              src={image}
+              alt=""
+              aria-hidden="true"
+              fetchPriority="high"
+              width={1200}
+              height={800}
+              className="aspect-3/2 w-full object-cover"
+            />
+          </motion.div>
+        </div>
       </Container>
     </section>
   )
