@@ -376,6 +376,7 @@ export default function Contact() {
                 <p className="mt-5 text-[0.95rem] text-stone">
                   Prefer Zelle? Send to{' '}
                   <span className="font-medium text-bark">{site.payments.zellePhone}</span>.
+                  We also accept cash and check.
                 </p>
               </div>
             </Reveal>

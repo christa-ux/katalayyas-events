@@ -89,16 +89,16 @@ export const eventTypes: EventType[] = [
     title: 'Gender Reveals',
     blurb:
       'Balloon installations, dessert tables and photo-ready backdrops built around one very big moment.',
-    image: '/images/work/baby-balloons.jpg',
-    alt: 'Powder blue balloons, BABY letter blocks and teddy bears for a baby celebration',
+    image: '/images/work/baby-blue-balloon-hoop.jpg',
+    alt: 'A blue and white balloon hoop with a large teddy bear',
   },
   {
     slug: 'corporate',
     title: 'Corporate Events',
     blurb:
       'Launches, galas and client dinners run to the minute. Polished, on brand and completely off your plate.',
-    image: '/images/work/grand-opening-arch.jpg',
-    alt: 'A blue and white balloon arch framing the entrance for a restaurant grand opening',
+    image: '/images/work/corporate-reopening-garland.jpg',
+    alt: 'A blue, white and chrome balloon garland with greenery beside a welcome sign for a studio reopening',
   },
 ]
 
@@ -172,13 +172,81 @@ export const roya = {
   name: 'ROYA',
   fullName: 'ROYA by Katalayya',
   tagline: 'The Art of Gifting',
+  logo: '/images/roya-logo.png',
 }
+
+/** ROYA basket sizes and prices: the Celebration Collection. */
+export type BasketTier = {
+  name: string
+  price: string
+  summary: string
+  includes: string[]
+  /** The signature tier, shown highlighted. */
+  featured?: boolean
+}
+
+export const basketTiers: BasketTier[] = [
+  {
+    name: 'Celebrate Mini',
+    price: '$149.99',
+    summary: 'A charming gift for a sweet surprise.',
+    includes: [
+      'Fresh flowers (roses or orchids)',
+      'ROYA keepsake (mug or candle)',
+      'Gourmet treat',
+      'Greeting card',
+    ],
+  },
+  {
+    name: 'Celebrate Classic',
+    price: '$229.99',
+    summary: 'A well-balanced basket with signature ROYA essentials.',
+    includes: [
+      'Floral arrangement',
+      'Signature mug or candle',
+      'Premium chocolates',
+      'ROYA gift box',
+      'Greeting card',
+    ],
+  },
+  {
+    name: 'Celebrate Deluxe',
+    price: '$299.99',
+    summary: 'Our signature basket, with premium gifts, fresh florals and a personalized balloon.',
+    includes: [
+      'Premium floral arrangement (roses & orchids)',
+      'Premium teddy bear',
+      'Luxury candle with lid',
+      'Signature fragrance',
+      'Jewelry box with necklace',
+      'ROYA gift box & gourmet treats',
+      'Personalized bobo balloon',
+      'ROYA branded basket & satin ribbon',
+      'Greeting card',
+    ],
+    featured: true,
+  },
+  {
+    name: 'Celebrate Royal',
+    price: '$449.99',
+    summary: 'Our most exclusive basket, curated for grand celebrations.',
+    includes: [
+      'Luxurious premium floral arrangement',
+      'Signature fragrance',
+      'Premium jewelry or luxury keepsake',
+      'Assorted gourmet treats & chocolates',
+      'Large personalized bobo balloon',
+      'ROYA branded basket & greeting card',
+    ],
+  },
+]
 
 export type GiftCollection = {
   name: string
   occasions: string
   body: string
-  images: { src: string; alt: string }[]
+  /** inset: shrink the photo inside its card, for photos taller than the 3:4 frame. */
+  images: { src: string; alt: string; inset?: boolean }[]
 }
 
 export const giftCollections: GiftCollection[] = [
@@ -187,8 +255,7 @@ export const giftCollections: GiftCollection[] = [
     occasions: 'Newborn & baby shower',
     body: 'Soft blankets, plush bears, booties and keepsakes to welcome the newest little royal.',
     images: [
-      { src: '/images/work/basket-baby-girl.jpg', alt: 'A baby girl gift basket with a teddy bear, pink blankets and flowers' },
-      { src: '/images/work/basket-baby-boy.jpg', alt: 'A baby boy gift basket with a teddy bear, blue blankets and booties' },
+      { src: '/images/work/basket-baby-shower.jpg', inset: true, alt: 'A wrapped baby girl gift basket with pink outfits on a mini rail, socks, a plush toy, flowers and a heart balloon' },
     ],
   },
   {
@@ -212,7 +279,7 @@ export const giftCollections: GiftCollection[] = [
     occasions: 'Graduation',
     body: 'Keepsakes, treats and a congratulations worth framing, to celebrate the milestone.',
     images: [
-      { src: '/images/work/basket-graduation.jpg', alt: 'A graduation gift basket with white flowers, a tumbler and a congratulations card' },
+      { src: '/images/work/basket-graduate-navy.jpg', alt: 'A navy and gold graduation gift basket with a cap, a Graduate journal, a pen set, a tumbler, chocolates and white and blue flowers' },
     ],
   },
   {
@@ -220,7 +287,7 @@ export const giftCollections: GiftCollection[] = [
     occasions: 'For the woman in your life',
     body: 'Flowers, chocolates, perfume and luxury accessories, wrapped to impress.',
     images: [
-      { src: '/images/work/basket-mothers-day.jpg', alt: 'A gift basket for her with pink flowers, a mug, candles and a cosy blanket' },
+      { src: '/images/work/basket-for-her-blush.jpg', alt: 'A straw tote gift basket for her with peach and blush flowers, a silk eye mask, a candle, a mug, tea, bath products and a towel' },
     ],
   },
   {
@@ -244,7 +311,7 @@ export const giftCollections: GiftCollection[] = [
     occasions: "Mother's Day, Father's Day & Valentine's Day",
     body: 'Heartfelt gifts for the people who mean the most, on the days made for saying so.',
     images: [
-      { src: '/images/work/basket-valentines.jpg', alt: "A Valentine's gift basket with red and pink roses, chocolates and a candle" },
+      { src: '/images/work/basket-valentines-roya.jpg', alt: "A Valentine's gift basket with red roses and pink orchids, a heart balloon, a teddy bear, a candle and jewelry" },
     ],
   },
   {
@@ -332,6 +399,7 @@ export const gallery: GalleryImage[] = [
   { src: w('blue-chrome-balloon-hoop'), alt: 'A chrome blue and silver balloon garland on a gold hoop', category: 'Balloons', tall: true },
   { src: w('couple-sunset-sea'), alt: 'A couple embracing on the rocks by the sea at sunset', category: 'Weddings', tall: true },
   { src: w('red-sweetheart'), alt: 'Two white chairs before a draped backdrop with deep red roses', category: 'Decor' },
+  { src: w('baby-balloons'), alt: 'Powder blue balloons, BABY letter blocks and teddy bears for a baby celebration', category: 'Balloons', tall: true },
   { src: w('sweet-16'), alt: 'A pink balloon sweet sixteen setup with a draped canopy and tents', category: 'Balloons' },
   { src: w('henna-ring'), alt: 'A henna-painted hand wearing a wedding ring resting on the groom’s hand', category: 'Weddings', tall: true },
   { src: w('fringe-table'), alt: 'An outdoor dinner table under white fringe canopies and string lights', category: 'Decor', tall: true },
